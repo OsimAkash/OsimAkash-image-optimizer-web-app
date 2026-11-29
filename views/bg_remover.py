@@ -389,9 +389,6 @@ def render() -> None:
             else:
                 css_bg = f"linear-gradient({css_direction}, {g_start}, {g_end})"
 
-            if "radial" not in st.session_state["bg_grad_style"]:
-                css_bg = f"linear-gradient({css_direction}, {g_start}, {g_end})"
-
             st.markdown(
                 f"<div style='height:42px; border-radius:8px; margin-top:6px; background:{css_bg}; "
                 f"border:1px solid rgba(0,0,0,0.15); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.5); font-size:0.85rem'>"
