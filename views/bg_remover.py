@@ -384,10 +384,12 @@ def render() -> None:
                 css_direction = "to right"
             elif "diagonal" in st.session_state["bg_grad_style"]:
                 css_direction = "to bottom right"
-
-            if "radial" in st.session_state["bg_grad_style"]:
+            elif "radial" in st.session_state["bg_grad_style"]:
                 css_bg = f"radial-gradient(circle at center, {g_start} 0%, {g_end} 100%)"
             else:
+                css_bg = f"linear-gradient({css_direction}, {g_start}, {g_end})"
+
+            if "radial" not in st.session_state["bg_grad_style"]:
                 css_bg = f"linear-gradient({css_direction}, {g_start}, {g_end})"
 
             st.markdown(
